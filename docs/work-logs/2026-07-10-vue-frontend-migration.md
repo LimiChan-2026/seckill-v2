@@ -36,7 +36,7 @@ The user also asked to add a persistent rule requiring detailed work logs after 
 - Kept existing Thymeleaf routes and templates in place for compatibility.
 - Added a Vue 3 + Vite frontend module under `frontend/`.
 - Added npm scripts for `dev`, `build`, and `preview`.
-- Added a Vite dev proxy for `/api`, `/login`, `/seckill`, `/user`, `/imgs`, and `/background`, so local Vue development can call the Spring Boot backend while preserving cookies.
+- Added a Vite dev proxy for `/api`, `/login/doLogin`, `/seckill`, `/user`, `/imgs`, and `/background`, so local Vue development can call the Spring Boot backend while preserving cookies.
 - Added Vue Router routes for `/login`, `/goods`, `/goods/{goodsId}`, and `/result`.
 - Added a fetch-based API service that calls existing login/seckill endpoints and the new goods/result APIs.
 - Migrated the login page to Vue while preserving the existing client-side MD5 salt behavior required by `/login/doLogin`.
