@@ -107,7 +107,7 @@ public class UserUtil {
         String url = getEnv("SECKILL_TEST_DB_URL",
                 "jdbc:mysql://localhost:3306/seckill?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai");
         String username = getEnv("SECKILL_TEST_DB_USERNAME", "root");
-        String password = getEnv("SECKILL_TEST_DB_PASSWORD", "");
+        String password = getEnv("SECKILL_TEST_DB_PASSWORD", "123456");
         String driver = "com.mysql.cj.jdbc.Driver";
         Class.forName(driver);
         return DriverManager.getConnection(url, username, password);
@@ -122,6 +122,6 @@ public class UserUtil {
     }
 
     public static void main(String[] args) throws Exception {
-        create(2000);//这里老师创建了2000个用户.
+        create(1);//这里老师创建了2000个用户.
     }
 }
