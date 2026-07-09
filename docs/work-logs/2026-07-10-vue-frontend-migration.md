@@ -49,6 +49,7 @@ The user also asked to add a persistent rule requiring detailed work logs after 
   - `src/main/resources/static/index.html`
   - `src/main/resources/static/assets/index-DYnb3nob.css`
   - `src/main/resources/static/assets/index-CvW4OahG.js`
+- Fixed the Vite development proxy so `/login` remains a Vue route and only `/login/doLogin` is proxied to Spring Boot.
 
 ## Verification So Far
 
@@ -59,9 +60,23 @@ The user also asked to add a persistent rule requiring detailed work logs after 
 - Replaced deprecated `lucide-vue-next` with `@lucide/vue` after npm reported the deprecation.
 - Ran `npm run build` inside `frontend/`; the production Vue bundle was generated successfully.
 - Vite reported runtime-resolution warnings for `/background/bg.png` and `/imgs/jd.jpg`; these paths are expected to resolve from the existing Spring Boot static directories at runtime.
+- Started the Vite dev server and confirmed the following frontend routes return HTTP 200:
+  - `http://127.0.0.1:5173/`
+  - `http://127.0.0.1:5173/login`
+  - `http://127.0.0.1:5173/goods`
+- The first Vite route check found `/login` returning 502 because it was incorrectly proxied to the backend; this was fixed by changing the proxy key from `/login` to `/login/doLogin`.
+- Re-ran `npm run build` after the proxy fix; the frontend production build succeeded.
+- Ran `.\mvnw.cmd -q test`; it failed while loading the Spring context because Redis at `192.168.30.130:6379` was not reachable. This is an environment dependency failure during `SeckillController.afterPropertiesSet`, not a Java compilation failure.
+- Ran `.\mvnw.cmd -q -DskipTests compile` after the final frontend build; compilation succeeded.
+- Full browser visual verification against the running Spring Boot app was not completed because the backend cannot start without the configured Redis environment.
+
+## Commits Created
+
+- `740bb5e docs: add work log rule`
+- `9687fe9 feat: add vue api support`
+- `6a2c182 feat: add vue frontend`
 
 ## Pending Work
 
-- Run final backend compile after the built static assets are present.
-- Optionally start the app and visually inspect the Vue pages.
-- Update this log with exact final verification results and commit hashes.
+- Start MySQL, Redis, and RabbitMQ locally or point the environment variables to reachable services.
+- Run the Spring Boot app and verify the full login, goods list, detail, captcha, seckill, and result flow in a browser.
