@@ -28,16 +28,21 @@ The user also asked to add a persistent rule requiring detailed work logs after 
 - Created the feature branch `codex/vue-frontend-migration` from local `main`.
 - Added this work log file under `docs/work-logs/`.
 - Updated `AGENTS.md` with the persistent detailed work log rule.
+- Added `ApiGoodsController` for Vue-facing product JSON APIs:
+  - `GET /api/goods` returns the current logged-in user summary and the seckill goods list.
+  - `GET /api/goods/{goodsId}` returns the current logged-in user summary, product detail, seckill status, remaining seconds, and server time.
+- Added `SpaController` to forward Vue browser routes such as `/`, `/login`, `/goods`, `/goods/{goodsId}`, `/orders/{orderId}`, and `/result` to `index.html` after the frontend is built.
+- Added `GET /seckill/result` to let the Vue frontend poll the asynchronous seckill result after the queueing response.
+- Kept existing Thymeleaf routes and templates in place for compatibility.
 
 ## Verification So Far
 
 - Confirmed current branch is `codex/vue-frontend-migration`.
 - Confirmed `.workbuddy/` remains untracked and untouched.
+- Ran `.\mvnw.cmd -q -DskipTests compile`; the backend compiled successfully after adding the JSON APIs and SPA forwarding controller.
 
 ## Pending Work
 
-- Add backend JSON endpoints needed by the Vue pages.
-- Add Spring Boot SPA forwarding/static hosting support.
 - Create the Vue 3 + Vite frontend.
 - Migrate login, goods list, goods detail, seckill captcha/path/submit flow, and result display.
 - Build the frontend, run backend checks, and update this log with exact verification results and commit hashes.

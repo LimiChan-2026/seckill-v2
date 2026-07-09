@@ -470,6 +470,46 @@ public class SeckillController implements InitializingBean {
     
     }
 
+    @RequestMapping("/result")
+    @ResponseBody
+    public RespBean result(User user, Long goodsId) {
+        if (user == null) {
+            return RespBean.error(RespBeanEnum.SESSION_ERROR);
+        }
+        if (goodsId == null || goodsId < 0) {
+            return RespBean.error(RespBeanEnum.REQUEST_ILLEGAL);
+        }
+
+        SeckillOrder seckillOrder = (SeckillOrder) redisTemplate.opsForValue()
+                .get("order:" + user.getId() + ":" + goodsId);
+        if (seckillOrder == null) {
+            seckillOrder = seckillOrderService.getOne(new QueryWrapper<SeckillOrder>()
+                    .eq("user_id", user.getId())
+                    .eq("goods_id", goodsId));
+        }
+
+        HashMap<String, Object> result = new HashMap<>();
+        if (seckillOrder != null) {
+            Order order = orderService.getById(seckillOrder.getOrderId());
+            GoodsVo goodsVo = goodsService.findGoodsVoByGoodsId(goodsId);
+            result.put("status", 1);
+            result.put("message", "SUCCESS");
+            result.put("order", order);
+            result.put("goods", goodsVo);
+            return RespBean.success(result);
+        }
+
+        if (Boolean.TRUE.equals(entryStockMap.get(goodsId))) {
+            result.put("status", 2);
+            result.put("message", "SOLD_OUT");
+            return RespBean.success(result);
+        }
+
+        result.put("status", 0);
+        result.put("message", "WAITING");
+        return RespBean.success(result);
+    }
+
     //方法: 获取秒杀路径
     @RequestMapping("/path")
     @ResponseBody
