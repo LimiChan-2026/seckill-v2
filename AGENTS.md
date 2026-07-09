@@ -27,6 +27,14 @@ This file defines the required workflow for Codex or any other coding agent work
 - Do not stage unrelated files, generated noise, IDE metadata, or existing untracked directories unless the user explicitly includes them.
 - Use clear commit messages, such as `feat: add order detail page` or `style: polish login page`.
 
+## Work Log Workflow
+
+- After completing each user instruction, write or update a detailed work log.
+- Store work logs under `docs/work-logs/`.
+- The log must accurately describe what was done, what was added, what was modified, and what verification was performed.
+- Commit messages may stay concise, but the work log must be detailed enough for the user to review the full change history.
+- Include important branch names, commit hashes, affected modules, and tests that could not be run.
+
 ## Testing And Verification
 
 - Before merging a feature branch back into `main`, verify that the new work does not break existing behavior.
