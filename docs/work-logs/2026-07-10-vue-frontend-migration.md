@@ -75,6 +75,7 @@ The user also asked to add a persistent rule requiring detailed work logs after 
 - `740bb5e docs: add work log rule`
 - `9687fe9 feat: add vue api support`
 - `6a2c182 feat: add vue frontend`
+- `d79e864 fix: narrow login proxy`
 
 ## Pending Work
 
