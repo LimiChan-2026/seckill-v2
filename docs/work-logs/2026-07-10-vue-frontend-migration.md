@@ -70,7 +70,7 @@ The user also asked to add a persistent rule requiring detailed work logs after 
 - Ran `.\mvnw.cmd -q -DskipTests compile` after the final frontend build; compilation succeeded.
 - Full browser visual verification against the running Spring Boot app was not completed because the backend cannot start without the configured Redis environment.
 
-## Commits Created
+## Key Commits Created
 
 - `740bb5e docs: add work log rule`
 - `9687fe9 feat: add vue api support`
