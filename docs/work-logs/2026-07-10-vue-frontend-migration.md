@@ -34,15 +34,34 @@ The user also asked to add a persistent rule requiring detailed work logs after 
 - Added `SpaController` to forward Vue browser routes such as `/`, `/login`, `/goods`, `/goods/{goodsId}`, `/orders/{orderId}`, and `/result` to `index.html` after the frontend is built.
 - Added `GET /seckill/result` to let the Vue frontend poll the asynchronous seckill result after the queueing response.
 - Kept existing Thymeleaf routes and templates in place for compatibility.
+- Added a Vue 3 + Vite frontend module under `frontend/`.
+- Added npm scripts for `dev`, `build`, and `preview`.
+- Added a Vite dev proxy for `/api`, `/login`, `/seckill`, `/user`, `/imgs`, and `/background`, so local Vue development can call the Spring Boot backend while preserving cookies.
+- Added Vue Router routes for `/login`, `/goods`, `/goods/{goodsId}`, and `/result`.
+- Added a fetch-based API service that calls existing login/seckill endpoints and the new goods/result APIs.
+- Migrated the login page to Vue while preserving the existing client-side MD5 salt behavior required by `/login/doLogin`.
+- Migrated the goods list page to Vue using `GET /api/goods`.
+- Migrated the goods detail page to Vue using `GET /api/goods/{goodsId}`, including countdown, captcha image loading, hidden seckill path request, seckill submit, and result polling.
+- Added a result page that reads `goodsId` from the route query and calls `GET /seckill/result`.
+- Added global responsive CSS for the Vue pages and reused existing Spring Boot static image paths.
+- Updated `.gitignore` to exclude `frontend/node_modules/` and `frontend/dist/`.
+- Built the Vue frontend into Spring Boot static resources:
+  - `src/main/resources/static/index.html`
+  - `src/main/resources/static/assets/index-DYnb3nob.css`
+  - `src/main/resources/static/assets/index-CvW4OahG.js`
 
 ## Verification So Far
 
 - Confirmed current branch is `codex/vue-frontend-migration`.
 - Confirmed `.workbuddy/` remains untracked and untouched.
 - Ran `.\mvnw.cmd -q -DskipTests compile`; the backend compiled successfully after adding the JSON APIs and SPA forwarding controller.
+- Ran `npm install` inside `frontend/`; dependencies installed and `package-lock.json` was generated.
+- Replaced deprecated `lucide-vue-next` with `@lucide/vue` after npm reported the deprecation.
+- Ran `npm run build` inside `frontend/`; the production Vue bundle was generated successfully.
+- Vite reported runtime-resolution warnings for `/background/bg.png` and `/imgs/jd.jpg`; these paths are expected to resolve from the existing Spring Boot static directories at runtime.
 
 ## Pending Work
 
-- Create the Vue 3 + Vite frontend.
-- Migrate login, goods list, goods detail, seckill captcha/path/submit flow, and result display.
-- Build the frontend, run backend checks, and update this log with exact verification results and commit hashes.
+- Run final backend compile after the built static assets are present.
+- Optionally start the app and visually inspect the Vue pages.
+- Update this log with exact final verification results and commit hashes.
