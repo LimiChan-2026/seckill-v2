@@ -46,3 +46,10 @@ Add a registration feature to the Vue login page after referencing the existing 
 ## Key Commit
 
 - `0659388 feat: add user registration`
+
+## Merge To Main
+
+- The user explicitly approved merging `codex/user-registration` into `main`.
+- Fast-forwarded local `main` from `4a55229` to `2df892f`, which includes the Vue migration, readability refinement, and user registration commits.
+- No remote push was performed. After the merge, local `main` is ahead of `origin/main` by 13 commits.
+- The existing untracked `.workbuddy/` directory remained untouched and was not included in the merge.
