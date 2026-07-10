@@ -42,3 +42,7 @@ Add a registration feature to the Vue login page after referencing the existing 
 - Start the backend dependencies and Spring Boot application.
 - Register a new valid phone number, then log in with that account.
 - Attempt a second registration with the same phone number and verify the duplicate-account message.
+
+## Key Commit
+
+- `0659388 feat: add user registration`
