@@ -96,6 +96,7 @@ Verification for this refinement:
 - `9687fe9 feat: add vue api support`
 - `6a2c182 feat: add vue frontend`
 - `d79e864 fix: narrow login proxy`
+- `f7c2040 style: refine vue readability`
 
 ## Pending Work
 
