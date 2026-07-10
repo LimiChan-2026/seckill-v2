@@ -16,8 +16,11 @@ Create a new GitHub repository named `seckill-v2`, publish the current project, 
 - Updated `README.md` with the Vue 3 + Vite migration, registration feature, API changes, collaboration logs, local frontend workflow, and the current Spring Boot entry URL.
 - Preserved the existing `origin` remote for the original repository. The new repository will be added as a separate remote named `v2`.
 
-## Pending Publication
+## Published
 
-- Create `LimiChan-2026/seckill-v2` on GitHub.
-- Push local `main` to the new `v2` remote.
-- Record the published repository URL and pushed commit in this log.
+- Created the public repository `LimiChan-2026/seckill-v2`.
+- Repository URL: `https://github.com/LimiChan-2026/seckill-v2`
+- Added the repository as the Git remote `v2`; the original `origin` remote was preserved unchanged.
+- Pushed local `main` through commit `74b0705 docs: prepare v2 release` to `v2/main`.
+- Set local `main` to track `v2/main`.
+- No changes were pushed to the original `origin` repository.
