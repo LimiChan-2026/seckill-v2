@@ -70,6 +70,26 @@ The user also asked to add a persistent rule requiring detailed work logs after 
 - Ran `.\mvnw.cmd -q -DskipTests compile` after the final frontend build; compilation succeeded.
 - Full browser visual verification against the running Spring Boot app was not completed because the backend cannot start without the configured Redis environment.
 
+## UI Readability Refinement
+
+The user reported that the Vue login and goods pages used oversized text and had insufficient contrast between text and the background.
+
+- Replaced the full-page background image with a quiet solid background so page content is not visually obscured.
+- Replaced viewport-scaled headings with fixed, smaller sizes:
+  - Login title: 40px on desktop and 32px on mobile.
+  - Goods page title: 28px on desktop and 26px on mobile.
+  - Product detail title: 36px.
+- Reduced the login panel width, minimum height, padding, and form spacing.
+- Kept the login image, but added a dark 86% solid overlay to guarantee white brand text remains readable.
+- Reduced product card image height, card padding, grid spacing, product title size, price size, and top bar spacing.
+- Regenerated the production Vue bundle and removed the previous unused hashed CSS and JavaScript assets.
+
+Verification for this refinement:
+
+- Ran `npm run build` in `frontend/`; the Vue bundle compiled successfully.
+- Confirmed the existing Vite server on port 5173 returns HTTP 200 for `/login` and `/goods`.
+- The Vite server remains running, so the updated login page can be reviewed at `http://localhost:5173/login` without starting Spring Boot.
+
 ## Key Commits Created
 
 - `740bb5e docs: add work log rule`

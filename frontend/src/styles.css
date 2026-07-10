@@ -14,9 +14,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(244, 246, 248, 0.94)),
-    url("/background/bg.png") center / cover fixed;
+  background: #eef2f4;
 }
 
 button,
@@ -40,7 +38,7 @@ img {
 
 .auth-shell,
 .app-shell {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1080px, calc(100% - 32px));
   margin: 0 auto;
 }
 
@@ -48,12 +46,12 @@ img {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 32px 0;
+  padding: 20px 0;
 }
 
 .login-panel {
-  width: min(920px, 100%);
-  min-height: 520px;
+  width: min(820px, 100%);
+  min-height: 440px;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1fr);
   overflow: hidden;
@@ -64,15 +62,23 @@ img {
 }
 
 .brand-block {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 14px;
-  padding: 48px;
+  gap: 10px;
+  padding: 36px;
   color: #ffffff;
-  background:
-    linear-gradient(145deg, rgba(190, 39, 45, 0.92), rgba(28, 73, 101, 0.9)),
-    url("/imgs/jd.jpg") center / cover;
+  background: #1c4965 url("/imgs/jd.jpg") center / cover;
+}
+
+.brand-block::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: rgba(18, 48, 67, 0.86);
 }
 
 .brand-block h1,
@@ -84,12 +90,13 @@ img {
 }
 
 .brand-block h1 {
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: 40px;
 }
 
 .brand-copy {
   margin: 0;
   color: rgba(255, 255, 255, 0.86);
+  line-height: 1.5;
 }
 
 .eyebrow {
@@ -107,8 +114,8 @@ img {
 .login-form {
   display: grid;
   align-content: center;
-  gap: 22px;
-  padding: 52px;
+  gap: 18px;
+  padding: 36px;
 }
 
 .field {
@@ -153,7 +160,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 40px;
   border-radius: 8px;
   border: 1px solid transparent;
   font-weight: 800;
@@ -208,23 +215,23 @@ img {
 }
 
 .app-shell {
-  padding: 28px 0 56px;
+  padding: 20px 0 40px;
 }
 
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 24px;
-  padding: 18px 20px;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
   border: 1px solid rgba(24, 33, 47, 0.08);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.94);
+  background: #ffffff;
 }
 
 .topbar h1 {
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: 28px;
 }
 
 .topbar-actions {
@@ -250,13 +257,13 @@ img {
 
 .goods-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
 }
 
 .goods-card {
   display: grid;
-  grid-template-rows: 220px 1fr;
+  grid-template-rows: 180px 1fr;
   overflow: hidden;
   border: 1px solid rgba(24, 33, 47, 0.08);
   border-radius: 8px;
@@ -278,14 +285,14 @@ img {
 
 .goods-body {
   display: grid;
-  gap: 12px;
-  padding: 18px;
+  gap: 10px;
+  padding: 14px;
 }
 
 .goods-body h2,
 .order-summary h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.25;
 }
 
@@ -315,7 +322,7 @@ img {
 
 .seckill-price {
   color: #b7242d;
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 900;
 }
 
@@ -326,7 +333,7 @@ img {
 
 .state-panel,
 .result-panel {
-  padding: 34px;
+  padding: 24px;
   border: 1px solid rgba(24, 33, 47, 0.08);
   border-radius: 8px;
   color: #526071;
@@ -350,7 +357,7 @@ img {
 }
 
 .detail-media {
-  min-height: 460px;
+  min-height: 400px;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -367,7 +374,7 @@ img {
 
 .detail-content h1 {
   margin-top: 8px;
-  font-size: clamp(30px, 5vw, 56px);
+  font-size: 36px;
 }
 
 .meta-grid {
@@ -500,7 +507,15 @@ img {
   }
 
   .brand-block {
-    min-height: 220px;
+    min-height: 190px;
+  }
+
+  .brand-block h1 {
+    font-size: 32px;
+  }
+
+  .topbar h1 {
+    font-size: 26px;
   }
 
   .topbar {
