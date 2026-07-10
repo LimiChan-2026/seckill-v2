@@ -2,6 +2,7 @@ package com.hspedu.seckill.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.hspedu.seckill.pojo.User;
 import com.hspedu.seckill.vo.LoginVo;
+import com.hspedu.seckill.vo.RegisterVo;
 import com.hspedu.seckill.vo.RespBean;
 
 import javax.servlet.http.HttpServletRequest;
@@ -20,6 +21,8 @@ public interface UserService extends IService<User> {
     //方法-完成用户的登录校验
     RespBean doLogin(LoginVo loginVo, HttpServletRequest request,
                      HttpServletResponse response);
+
+    RespBean register(RegisterVo registerVo);
 
     //根据Cookie-ticket 获取用户
     User getUserByCookie(String userTicket,

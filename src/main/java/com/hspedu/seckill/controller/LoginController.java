@@ -2,9 +2,11 @@ package com.hspedu.seckill.controller;
 
 import com.hspedu.seckill.service.UserService;
 import com.hspedu.seckill.vo.LoginVo;
+import com.hspedu.seckill.vo.RegisterVo;
 import com.hspedu.seckill.vo.RespBean;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -40,6 +42,12 @@ public class LoginController {
                             HttpServletResponse response) {
         //log.info("{}", loginVo);//观察数据
         return userService.doLogin(loginVo, request, response);
+    }
+
+    @PostMapping("/register")
+    @ResponseBody
+    public RespBean register(@Valid RegisterVo registerVo) {
+        return userService.register(registerVo);
     }
 
 }

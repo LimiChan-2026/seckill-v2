@@ -10,8 +10,10 @@ import com.hspedu.seckill.util.MD5Util;
 import com.hspedu.seckill.util.UUIDUtil;
 import com.hspedu.seckill.util.ValidatorUtil;
 import com.hspedu.seckill.vo.LoginVo;
+import com.hspedu.seckill.vo.RegisterVo;
 import com.hspedu.seckill.vo.RespBean;
 import com.hspedu.seckill.vo.RespBeanEnum;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -75,6 +77,30 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         CookieUtil.setCookie(request, response, "userTicket", ticket);
         //这里我们需要返回userTicket
         return RespBean.success(ticket);
+    }
+
+    @Override
+    public RespBean register(RegisterVo registerVo) {
+        String mobile = registerVo.getMobile();
+        if (userMapper.selectById(mobile) != null) {
+            return new RespBean(500215, "MOBILE_EXIST", null);
+        }
+
+        User user = new User();
+        user.setId(Long.valueOf(mobile));
+        user.setNickname(registerVo.getNickname().trim());
+        String salt = UUIDUtil.uuid().substring(0, 8);
+        user.setSlat(salt);
+        user.setPassword(MD5Util.midPassToDBPass(registerVo.getPassword(), salt));
+
+        try {
+            if (userMapper.insert(user) == 1) {
+                return RespBean.success();
+            }
+        } catch (DuplicateKeyException e) {
+            return new RespBean(500215, "MOBILE_EXIST", null);
+        }
+        return new RespBean(500216, "REGISTER_ERROR", null);
     }
 
     //根据Cookie-ticket 获取用户

@@ -46,6 +46,16 @@ export function login(mobile, password) {
   })
 }
 
+export function register(mobile, nickname, password) {
+  return request('/login/register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+    },
+    body: formBody({ mobile, nickname, password }),
+  })
+}
+
 export function getGoodsList() {
   return request('/api/goods')
 }

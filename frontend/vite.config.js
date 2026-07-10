@@ -15,6 +15,7 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:8080',
       '/login/doLogin': 'http://localhost:8080',
+      '/login/register': 'http://localhost:8080',
       '/seckill': 'http://localhost:8080',
       '/user': 'http://localhost:8080',
       '/imgs': 'http://localhost:8080',
