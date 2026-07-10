@@ -1,5 +1,25 @@
 # seckill
 
+## v2 更新
+
+- 前端已从 Thymeleaf 逐步迁移到 Vue 3 + Vite，Vue 源码位于 `frontend/`。
+- 新增 Vue 登录、商品列表、商品详情、秒杀结果页面，并保留原 Thymeleaf 页面以兼容旧访问路径。
+- 新增面向 Vue 的商品 JSON 接口、SPA 路由转发和秒杀结果轮询接口。
+- 登录页新增注册模式；注册沿用项目现有的客户端 MD5 与服务端个人盐值二次 MD5 规则。
+- 新增 `AGENTS.md` 协作规范和 `docs/work-logs/` 详细变更日志。
+
+### Vue 前端开发
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+前端开发地址默认是 `http://localhost:5173/login`，Spring Boot 默认运行在 `http://localhost:8080`，Vite 会代理登录、注册、商品和秒杀接口。
+
+发布前执行 `npm run build`，构建产物会写入 `src/main/resources/static`，之后可由 Spring Boot 统一提供访问。
+
 一个基于 Spring Boot 的秒杀系统练习项目，主要用于学习高并发场景下的库存扣减、订单生成、缓存、消息队列和接口限流等处理方式。
 
 项目中保留了一些不同阶段的实现思路，当前主要使用 Redis 预减库存和 RabbitMQ 异步处理秒杀请求。
@@ -84,7 +104,7 @@ macOS/Linux：
 启动后访问：
 
 ```text
-http://localhost:8080/login/toLogin
+http://localhost:8080/login
 ```
 
 ## 测试用户
